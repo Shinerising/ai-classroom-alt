@@ -211,7 +211,7 @@ EMAIL_PASSWORD=客户端专用密码
 
 登录失败时，服务器常返回 `535 authentication failed, system busy`。先确认 SMTP 已经保存成功，再确认 `.env` 里是专用密码。连续失败多次后先停一两分钟，避免账号被临时锁住。
 
-macOS 用 launchd 每天固定跑一次。几点发由 `Hour` 和 `Minute` 决定，下面示例是 16:10，改成你自己的时间即可。把文件存成 `~/Library/LaunchAgents/com.niuqq.horizon-daily.plist`，路径和 uv 位置按自己的机器改：
+macOS 用 launchd 每天固定跑一次。几点发由 `Hour` 和 `Minute` 决定，下面示例是 16:10，改成你自己的时间即可。把文件存成 `~/Library/LaunchAgents/com.example.horizon-daily.plist`，路径和 uv 位置按自己的机器改：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -219,7 +219,7 @@ macOS 用 launchd 每天固定跑一次。几点发由 `Hour` 和 `Minute` 决�
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.niuqq.horizon-daily</string>
+  <string>com.example.horizon-daily</string>
   <key>WorkingDirectory</key>
   <string>/Users/you/Horizon</string>
   <key>ProgramArguments</key>
@@ -248,7 +248,7 @@ macOS 用 launchd 每天固定跑一次。几点发由 `Hour` 和 `Minute` 决�
 加载：
 
 ```bash
-launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.niuqq.horizon-daily.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.example.horizon-daily.plist
 ```
 
 改过时间之后要先 `bootout` 再 `bootstrap` 一次。到点时 Mac 要醒着，合盖睡眠会拖到下次唤醒。日志在项目的 `logs/horizon-daily.err`，里面能看到抓了多少条、邮件有没有发出去。

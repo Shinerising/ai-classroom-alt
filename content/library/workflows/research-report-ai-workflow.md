@@ -51,8 +51,3 @@ cover: /assets/research-report-ai-workflow/six-step-workflow.png
 ## 六、一句话总结
 
 定主线、搭框架、写初稿、纠结构、修内容、出定稿——政策撑干货，场景证落地，例证不超过三成，公文格式交付。
-
-## 延伸阅读
-
-- 站内：[Cursor Skills：查找、安装、创建与常用推荐](/articles/tools/cursor-skills)
-- 站内：[Cursor Rules：给 Agent 的持久化项目约定](/articles/tools/cursor-rules)

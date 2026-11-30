@@ -9,7 +9,6 @@ tags:
   - skills
 category: tools
 cover: /assets/agent-skills-collection/01-skills-as-sop.png
-protected: true
 ---
 
 # 优秀 Agent Skills 集合：站点盘点与应用笔记

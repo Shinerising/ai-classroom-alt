@@ -179,7 +179,7 @@ feat: 用一句话说明动机
 不必从零发明所有技能：
 
 - 可从社区合集浏览现成 Skill，例如 [awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills)
-- 也可用 find-skills 一类能力让 Agent 帮你发现并安装（见 [工具指南](/articles/tools/ai-coding-tools-guide)）
+- 也可用 find-skills 一类能力让 Agent 帮你发现并安装
 
 建议流程：**先装一个接近的 → 改 description 与步骤贴合本团队 → 放进项目** `.cursor/skills/` **共享**。自制与安装是同一条路上的两段。
 

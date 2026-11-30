@@ -1,10 +1,10 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "ai-classroom",
+  "name": "ctg-skills",
   "compatibility_date": "2026-07-09",
   "routes": [
     {
-      "pattern": "ai-classroom.qubitlab.cc",
+      "pattern": "skills.alice.expert",
       "custom_domain": true
     }
   ],

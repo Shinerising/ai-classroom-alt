@@ -37,7 +37,5 @@ const topics = computed(() => categories.value)
     <div class="footer-bottom">
       <p class="footer-copyright">© {{ year }} 三峡融媒 · 技能仓库</p>
     </div>
-
-    <div class="footer-wordmark" aria-hidden="true">三峡融媒</div>
   </footer>
 </template>

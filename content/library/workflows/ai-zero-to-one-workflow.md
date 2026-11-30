@@ -346,7 +346,7 @@ Prompt 见 [附录：生成 AGENTS.md](#生成-agents-md)。
 - `alwaysApply: true` → 全项目遵守
 - 配 `globs` → 只在前端、API、文档等路径生效
 
-对话可用 `/create-rule`。细则见 [Cursor Rules](/articles/tools/cursor-rules)。
+对话可用 `/create-rule`。
 
 #### 还可以扩展什么
 
@@ -359,8 +359,6 @@ Prompt 见 [附录：生成 AGENTS.md](#生成-agents-md)。
 0→1 早期先把 AGENTS.md 和少量 Rules 立住；MCP / Hooks 等项目稍稳再加。
 
 #### 全程可用的 Skills
-
-安装与创建见 [Cursor Skills](/articles/tools/cursor-skills)。
 
 | 阶段 | Skill（示例） | 用来干什么 |
 |------|---------------|------------|
@@ -614,10 +612,5 @@ Prompt 见 [附录：主路径 E2E 测试](#主路径-e2e-测试)。
 
 ## 延伸阅读
 
-- 站内： [借助 AI 工具设计公司官网：优秀路径与方法](/articles/workflows/ai-website-design)（含多方向 Mockup 选型）
-- 站内： [AI 编程工具快速指南](/articles/tools/ai-coding-tools-guide)（含 AGENTS.md 与 Skills 入门）
-- 站内： [Cursor 三种模式怎么选：Ask / Plan / Agent 日常决策表](/articles/tools/cursor-ask-plan-agent-decision)
-- 站内： [Cursor Rules：给 Agent 的持久化项目约定](/articles/tools/cursor-rules)
-- 站内： [Cursor Skills：查找、安装与协作](/articles/tools/cursor-skills)（含 `webapp-testing` 等 Skill 说明）
 - Skill 目录： [skills.sh](https://skills.sh)（搜索 `webapp-testing` 安装 Playwright 主路径冒烟）
 - 开放标准： [agents.md](https://agents.md/)
