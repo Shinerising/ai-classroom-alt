@@ -286,13 +286,13 @@ html.menu-locked {
 .brand-suffix {
   flex: none;
   font-family: "Alimama ShuHeiTi", "PingFang SC", sans-serif;
-  font-size: 23px;
+  font-size: 22px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
   white-space: nowrap;
   /* 字标里的汉字略高于整张图的几何中心，把文字抬到同一条字高上 */
-  transform: translateY(-2.5px);
+  transform: translateY(-2.8px);
 }
 
 .header-nav {
@@ -2110,7 +2110,7 @@ html.notice-off .mooc-notice {
   }
 
   .brand-suffix {
-    font-size: 18.9px;
+    font-size: 18.6px;
   }
 
   /* 全屏菜单：backdrop-filter 会成为 fixed 子元素的包含块，展开时必须关掉 */
