@@ -7,9 +7,18 @@ import {
   getArticleCover,
   isDefaultCover,
   categoryGradient,
+  formatDateShort,
 } from '../../../../scripts/lib/article-helpers.mjs'
 
-export { DEFAULT_COVERS, normalizeColor, formatDate, getArticleCover, isDefaultCover, categoryGradient }
+export {
+  DEFAULT_COVERS,
+  normalizeColor,
+  formatDate,
+  formatDateShort,
+  getArticleCover,
+  isDefaultCover,
+  categoryGradient,
+}
 
 export interface Article {
   id: string
@@ -26,6 +35,7 @@ export interface Article {
   coverTone?: 'dark' | 'light'
   protected?: boolean
   featured?: boolean
+  readingMinutes?: number
 }
 
 export interface Category {

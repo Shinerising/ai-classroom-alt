@@ -8,16 +8,29 @@ import ArticleHero from './components/ArticleHero.vue'
 import RelatedArticles from './components/RelatedArticles.vue'
 import MoocHeader from './components/MoocHeader.vue'
 import MoocDocLayout from './components/MoocDocLayout.vue'
+import ReadingProgress from './components/ReadingProgress.vue'
 import { useArticleEnter } from './composables/useArticleEnter'
+import { useReveal } from './composables/useReveal'
+import { useArticles, normalizeColor } from './composables/useArticles'
 
 const { frontmatter, page } = useData()
+const { getByLink } = useArticles()
 
 /** VitePress 会将未知 layout 值当作动态组件名；`article` 会渲染为空的 HTML article 标签 */
 const isArticlePage = computed(() =>
   page.value.relativePath.replace(/\.html$/, '').startsWith('articles/'),
 )
 
+/** 文章所属分类色，供页首、目录、引用块等统一取用 */
+const articleStyle = computed(() => {
+  if (!isArticlePage.value) return undefined
+  const article = getByLink(page.value.relativePath)
+  return article ? { '--cat-color': normalizeColor(article.categoryColor) } : undefined
+})
+
 const { enterActive } = useArticleEnter(isArticlePage)
+
+useReveal()
 </script>
 
 <template>
@@ -28,7 +41,9 @@ const { enterActive } = useArticleEnter(isArticlePage)
     v-else
     class="site-shell"
     :class="{ 'is-article': isArticlePage, 'article-enter': enterActive && isArticlePage }"
+    :style="articleStyle"
   >
+    <ReadingProgress v-if="isArticlePage" />
     <MoocHeader />
     <MoocDocLayout>
       <template v-if="isArticlePage" #doc-top>

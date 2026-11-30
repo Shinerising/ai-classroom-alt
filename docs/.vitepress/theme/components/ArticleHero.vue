@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
-import { IconCalendar, IconChevronRight, IconCopy, IconDownload, IconStar, IconStarFilled, IconSparkles } from '@tabler/icons-vue'
-import { useArticles, formatDate, normalizeColor, getArticleCover } from '../composables/useArticles'
+import { IconCalendar, IconClock, IconChevronRight, IconCopy, IconDownload, IconStar, IconStarFilled } from '@tabler/icons-vue'
+import { useArticles, formatDateShort, normalizeColor, getArticleCover } from '../composables/useArticles'
 import { useArticleAccess } from '../composables/useArticleAccess'
 import { useFavorites } from '../composables/useFavorites'
 import {
@@ -79,7 +79,8 @@ async function handleDownloadSkill() {
 </script>
 
 <template>
-  <header v-if="article" class="article-hero">
+  <header v-if="article" class="article-hero" :style="{ '--cat-color': categoryColor }">
+    <span class="article-hero-grid" aria-hidden="true" />
     <div class="article-hero-wrap">
       <div class="article-hero-text">
         <p v-if="actionError" class="article-hero-error" role="alert">{{ actionError }}</p>
@@ -92,26 +93,12 @@ async function handleDownloadSkill() {
           </nav>
 
           <div class="article-hero-intro-row">
-            <a
-              :href="`/explore?category=${article.category}`"
-              class="hero-category-pill"
-              :style="{
-                color: categoryColor,
-                backgroundColor: `color-mix(in srgb, ${categoryColor} 12%, transparent)`,
-                borderColor: `color-mix(in srgb, ${categoryColor} 25%, transparent)`,
-              }"
-            >
+            <a :href="`/explore?category=${article.category}`" class="hero-category-pill">
+              <i aria-hidden="true" />
               {{ article.categoryLabel }}
             </a>
 
-            <a
-              v-if="article.featured"
-              href="/explore?featured=1"
-              class="hero-featured-pill"
-            >
-              <IconSparkles :size="14" :stroke="2" aria-hidden="true" />
-              编辑推荐
-            </a>
+            <a v-if="article.featured" href="/explore?featured=1" class="hero-featured-pill">编辑推荐</a>
 
             <button
               type="button"
@@ -121,8 +108,8 @@ async function handleDownloadSkill() {
               :aria-label="favorited ? '取消收藏' : '收藏文章'"
               @click="handleToggleFavorite"
             >
-              <IconStarFilled v-if="favorited" :size="16" :stroke="0" aria-hidden="true" />
-              <IconStar v-else :size="16" :stroke="1.75" aria-hidden="true" />
+              <IconStarFilled v-if="favorited" :size="15" :stroke="0" aria-hidden="true" />
+              <IconStar v-else :size="15" :stroke="1.75" aria-hidden="true" />
               <span>{{ favorited ? '已收藏' : '收藏' }}</span>
             </button>
           </div>
@@ -138,7 +125,7 @@ async function handleDownloadSkill() {
               :disabled="copying || downloading"
               @click="handleCopyPrompt"
             >
-              <IconCopy :size="16" :stroke="2" aria-hidden="true" />
+              <IconCopy :size="16" :stroke="1.75" aria-hidden="true" />
               {{ copied ? '已复制' : copying ? '复制中…' : '复制为提示词' }}
             </button>
             <button
@@ -148,7 +135,7 @@ async function handleDownloadSkill() {
               :disabled="copying || downloading"
               @click="handleDownloadSkill"
             >
-              <IconDownload :size="16" :stroke="2" aria-hidden="true" />
+              <IconDownload :size="16" :stroke="1.75" aria-hidden="true" />
               {{ downloading ? '打包中…' : '下载 SKILL' }}
             </button>
           </div>
@@ -158,12 +145,18 @@ async function handleDownloadSkill() {
           <p class="article-hero-lead">{{ frontmatter.description ?? article.description }}</p>
 
           <div class="article-hero-meta">
-            <time class="meta-date" :datetime="article.date">
-              <IconCalendar :size="13" :stroke="1.75" class="meta-date-icon" aria-hidden="true" />
-              {{ formatDate(article.date) }}
-            </time>
+            <div class="meta-facts">
+              <time class="meta-item" :datetime="article.date">
+                <IconCalendar :size="14" :stroke="1.75" class="meta-icon" aria-hidden="true" />
+                {{ formatDateShort(article.date) }}
+              </time>
+              <span v-if="article.readingMinutes" class="meta-item">
+                <IconClock :size="14" :stroke="1.75" class="meta-icon" aria-hidden="true" />
+                预计阅读 {{ article.readingMinutes }} 分钟
+              </span>
+            </div>
             <div v-if="article.tags?.length" class="hero-tags">
-              <span v-for="tag in article.tags" :key="tag" class="tag">#{{ tag }}</span>
+              <span v-for="tag in article.tags" :key="tag" class="tag">{{ tag }}</span>
             </div>
           </div>
         </div>

@@ -29,6 +29,30 @@ export function formatDate(date) {
   }
 }
 
+/**
+ * 紧凑日期：2026.11.28。无效日期返回「日期待定」。
+ * @param {string} date
+ */
+export function formatDateShort(date) {
+  if (!date || date === '1970-01-01') return '日期待定'
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(date))
+  return match ? `${match[1]}.${match[2]}.${match[3]}` : String(date)
+}
+
+/**
+ * 预计阅读分钟数：中文按字、英文按词估算，代码块与图片不计入。
+ * @param {string} body
+ */
+export function estimateReadingMinutes(body) {
+  const text = String(body ?? '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+  const cjk = (text.match(/[\u3400-\u9fff]/g) ?? []).length
+  const words = (text.replace(/[\u3400-\u9fff]/g, ' ').match(/[A-Za-z0-9]+/g) ?? []).length
+  return Math.max(1, Math.round(cjk / 420 + words / 220))
+}
+
 /** @param {string} value */
 function hashString(value) {
   let hash = 0

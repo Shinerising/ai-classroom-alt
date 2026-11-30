@@ -44,10 +44,10 @@ async function submit() {
   <section class="article-password-gate" aria-labelledby="article-password-title">
     <div class="article-password-card">
       <div class="article-password-icon" aria-hidden="true">
-        <IconLock :size="28" :stroke="1.75" />
+        <IconLock :size="24" :stroke="1.5" />
       </div>
       <h2 id="article-password-title" class="article-password-title">本文受密码保护</h2>
-      <p class="article-password-lead">请输入访问密码以阅读全文。</p>
+      <p class="article-password-lead">这篇文章仅向持有密码的同事开放。输入访问密码后即可阅读全文。</p>
 
       <form class="article-password-form" @submit.prevent="submit">
         <label class="sr-only" for="article-access-password">访问密码</label>

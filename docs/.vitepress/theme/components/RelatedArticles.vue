@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData } from 'vitepress'
-import { IconBooks } from '@tabler/icons-vue'
 import ArticleGrid from './ArticleGrid.vue'
 import { useArticles } from '../composables/useArticles'
 
@@ -22,8 +21,8 @@ const related = computed(() => {
   <section v-if="related.length" class="related-section">
     <div class="related-inner">
       <h2 class="related-title">
-        <IconBooks :size="22" :stroke="1.75" aria-hidden="true" />
-        相关阅读
+        <span class="related-title-en">Keep reading</span>
+        接着读这些
       </h2>
       <ArticleGrid :articles="related" compact />
     </div>

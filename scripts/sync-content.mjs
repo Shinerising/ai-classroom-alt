@@ -12,6 +12,7 @@ import {
   initProtectedMarkdownRenderer,
   renderMarkdownToHtml,
 } from './lib/article-crypto.mjs'
+import { estimateReadingMinutes } from './lib/article-helpers.mjs'
 import {
   isProtectedFlag,
   stripQuotes,
@@ -197,6 +198,7 @@ async function main() {
         link,
         cover,
         ...(coverTone ? { coverTone } : {}),
+        readingMinutes: estimateReadingMinutes(rewrittenBody),
         ...(isProtected ? { protected: true } : {}),
         ...(isFeatured ? { featured: true } : {}),
       })
@@ -233,7 +235,7 @@ async function main() {
 
   const explorePage = [
     '---',
-    'title: 探索课程',
+    'title: 全部实践',
     'description: 按分类与时间浏览全部文章',
     'layout: articles-explore',
     '---',
