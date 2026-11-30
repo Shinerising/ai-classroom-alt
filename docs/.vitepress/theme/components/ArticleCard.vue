@@ -50,8 +50,6 @@ const coverSrc = computed(() => getArticleCover(props.article))
       <h3 class="card-title">{{ article.title }}</h3>
       <p v-if="!compact" class="card-desc">{{ article.description }}</p>
       <div class="card-meta">
-        <span class="meta-author">{{ article.author }}</span>
-        <span class="meta-dot">·</span>
         <time :datetime="article.date">{{ formatDate(article.date) }}</time>
       </div>
     </div>

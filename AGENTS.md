@@ -1,10 +1,10 @@
-# AGENTS.md — AI 课堂（ai-classroom）
+# AGENTS.md — 三峡融媒 · 技能仓库
 
 本文件为在本仓库中工作的 **AI 编码助手** 与 **人类协作者** 提供统一上下文：项目目标、目录约定、常用命令与禁止事项。
 
 ## 项目一句话
 
-**MOOC 风格的 VitePress 知识站点**：首页卡片 + 探索页多维筛选 + 文章详情页；内容经 `sync-content.mjs` 同步，部署至 **https://ai-classroom.qubitlab.cc**。
+**MOOC 风格的 VitePress 知识站点**：首页卡片 + 探索页多维筛选 + 文章详情页；内容经 `sync-content.mjs` 同步，部署至 Cloudflare Workers（域名见 `wrangler.jsonc`）。
 
 ## 技术栈
 
@@ -29,7 +29,7 @@
 | `docs/.vitepress/theme/` | MOOC 自定义主题（首页、探索页、文章卡片） | 维护者修改 |
 | `docs/.vitepress/data/articles.json` | 文章索引（sync 生成，供筛选/卡片） | **禁止手改** |
 | `docs/explore.md` | 探索页入口 | sync 生成 |
-| `docs/index.md`、`docs/about.md`、`docs/guide/` | 站点固定页面 | 可手改 |
+| `docs/index.md`、`docs/favorites.md` | 站点固定页面 | 可手改 |
 | `scripts/sync-content.mjs` | 内容同步脚本 | 按需扩展 |
 
 ## 常用命令
@@ -102,7 +102,7 @@ featured: true                     # 可选，编辑推荐（卡片/正文展示
 - **变更范围**：只改与任务相关的文件；不做无关重构
 - **docs/articles/**：视为生成目录，修改内容应改 `content/library/` 源文件
 - **base 路径**：VitePress `base` 为 `/`（根路径部署）
-- **站点域名**：生产环境 `https://ai-classroom.qubitlab.cc`；自定义域名在 `wrangler.jsonc` 的 `routes` 中配置
+- **站点域名**：自定义域名在 `wrangler.jsonc` 的 `routes` 中配置
 - **密钥**：禁止在内容或配置中提交 Token、密码、内网地址
 
 ## PR / 提交约定

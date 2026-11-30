@@ -1,7 +1,7 @@
 ---
 title: HTML 打印级文稿生成 Skill 选型指南
 subtitle: 以 Kami 为参照的报告、宣传册与白皮书工作流
-author: 国光量子 · 人工智能团队
+author: 朝阳
 date: 2026-07-31
 version: 1.0.0
 ---
@@ -408,7 +408,7 @@ a4-report 按仓库 README 将 Skill 目录加入 Agent skills 路径。Skill �
 
 ### 8.2 可扩展方向
 
-可在企业内部沉淀自有“约束 Skill”：吸收第 2.5 节七项指标，注入国光或项目视觉规范（色、字体、页眉密级、免责声明），仍保持 HTML→PDF 主路径，并与现有 `md_to_docx` 分轨。
+可在企业内部沉淀自有“约束 Skill”：吸收第 2.5 节七项指标，注入项目视觉规范（色、字体、页眉密级、免责声明），仍保持 HTML→PDF 主路径，并与现有 `md_to_docx` 分轨。
 
 ### 8.3 参考链接
 

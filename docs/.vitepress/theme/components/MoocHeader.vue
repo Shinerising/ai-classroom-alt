@@ -24,12 +24,6 @@ const navItems = computed(() => {
     })
   }
 
-  items.push({
-    href: '/guide/contributing',
-    label: '投稿说明',
-    match: (path: string) => path.startsWith('/guide'),
-  })
-
   return items
 })
 
@@ -56,8 +50,8 @@ const isMac = computed(() => {
   <header class="mooc-header">
     <div class="header-inner">
       <a href="/" class="brand" @click="closeMenu">
-        <img src="/logo.png" alt="" class="brand-icon" />
-        <span class="brand-text">国光量子 · AI 课堂</span>
+        <img src="/brand-title.png" alt="三峡融媒" class="brand-title" />
+        <span class="brand-suffix">技能仓库</span>
       </a>
 
       <nav class="header-nav" aria-label="主导航">

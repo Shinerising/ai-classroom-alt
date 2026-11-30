@@ -1,9 +1,9 @@
 ---
-description: AI 课堂项目核心约定
+description: 三峡融媒 · 技能仓库项目核心约定
 alwaysApply: true
 ---
 
-# AI 课堂 — 核心约定
+# 三峡融媒 · 技能仓库 — 核心约定
 
 - 内容源在 `content/library/`，**不要**直接改 `docs/articles/`（由 sync 脚本生成）
 - 新增文章必须含 frontmatter：title、description、author、date

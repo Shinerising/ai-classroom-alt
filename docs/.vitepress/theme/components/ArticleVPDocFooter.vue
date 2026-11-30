@@ -5,21 +5,17 @@ import { useEditLink } from 'vitepress/dist/client/theme-default/composables/edi
 import { usePrevNext } from 'vitepress/dist/client/theme-default/composables/prev-next'
 import VPLink from 'vitepress/dist/client/theme-default/components/VPLink.vue'
 import VPDocFooterLastUpdated from 'vitepress/dist/client/theme-default/components/VPDocFooterLastUpdated.vue'
-import ArticleShareCard from './ArticleShareCard.vue'
 import { useArticles } from '../composables/useArticles'
 import { useArticleAccess } from '../composables/useArticleAccess'
 
 const { theme, page, frontmatter } = useData()
 const { getByLink } = useArticles()
-const { isProtectedArticle, isUnlocked } = useArticleAccess()
+const { isProtectedArticle } = useArticleAccess()
 
 const editLink = useEditLink()
 const control = usePrevNext()
 
 const article = computed(() => getByLink(page.value.relativePath))
-const canShare = computed(
-  () => !!article.value && (!isProtectedArticle(article.value) || isUnlocked.value),
-)
 
 const hasEditLink = computed(
   () =>
@@ -27,16 +23,10 @@ const hasEditLink = computed(
     frontmatter.value.editLink !== false &&
     !(article.value && isProtectedArticle(article.value)),
 )
-const feedbackLink = computed(() => theme.value.feedbackLink)
-const hasFeedbackLink = computed(() => !!feedbackLink.value?.url)
 const hasLastUpdated = computed(() => page.value.lastUpdated)
-const showMeta = computed(
-  () => hasEditLink.value || hasFeedbackLink.value || hasLastUpdated.value,
-)
-const showEditInfo = computed(() => showMeta.value || canShare.value)
-const showEditLinks = computed(
-  () => hasEditLink.value || hasFeedbackLink.value || canShare.value,
-)
+const showMeta = computed(() => hasEditLink.value || hasLastUpdated.value)
+const showEditInfo = computed(() => showMeta.value)
+const showEditLinks = computed(() => hasEditLink.value)
 const showPager = computed(() => control.value.prev?.link || control.value.next?.link)
 const showFooter = computed(
   () => showEditInfo.value || showPager.value,
@@ -55,21 +45,6 @@ const showFooter = computed(
             {{ editLink.text }}
           </VPLink>
         </div>
-
-        <div v-if="hasFeedbackLink" class="feedback-link">
-          <VPLink
-            class="edit-link-button"
-            :href="feedbackLink!.url"
-            :no-icon="true"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="vpi-heart edit-link-icon" />
-            {{ feedbackLink!.text }}
-          </VPLink>
-        </div>
-
-        <ArticleShareCard />
       </div>
 
       <div v-if="hasLastUpdated" class="last-updated">

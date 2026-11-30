@@ -16,7 +16,6 @@ export interface Article {
   slug: string
   title: string
   description: string
-  author: string
   date: string
   tags: string[]
   category: string
@@ -39,14 +38,11 @@ export interface Category {
 const data = articlesData as {
   categories: Category[]
   articles: Article[]
-  authors: string[]
-  authorAvatars?: Record<string, string>
 }
 
 export function useArticles() {
   const articles = computed(() => data.articles)
   const categories = computed(() => data.categories)
-  const authors = computed(() => data.authors)
 
   function getByLink(path: string) {
     const normalized = path
@@ -84,9 +80,5 @@ export function useArticles() {
     return data.articles.filter((a) => a.category === categoryId)
   }
 
-  return { articles, categories, authors, getByLink, recent, random, byCategory }
-}
-
-export function getAuthorAvatar(author: string): string | null {
-  return data.authorAvatars?.[author] ?? null
+  return { articles, categories, getByLink, recent, random, byCategory }
 }

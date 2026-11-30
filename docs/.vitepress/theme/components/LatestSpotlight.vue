@@ -53,8 +53,6 @@ defineProps<{
         <h3 class="spotlight-title">{{ article.title }}</h3>
         <p class="spotlight-desc">{{ article.description }}</p>
         <div class="spotlight-byline">
-          <span class="spotlight-author">{{ article.author }}</span>
-          <span class="spotlight-dot" aria-hidden="true">·</span>
           <time :datetime="article.date">{{ formatDate(article.date) }}</time>
         </div>
       </div>

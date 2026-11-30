@@ -1,10 +1,10 @@
-# AI 课堂
+# 三峡融媒 · 技能仓库
 
-团队 **AI 协同办公、开发赋能与工具使用** 经验的知识分享站点。成员通过 Pull Request 在 `import/` 目录投稿，维护者整理至 `content/library/` 后自动构建为静态网站并发布至 [https://ai-classroom.qubitlab.cc](https://ai-classroom.qubitlab.cc)（Cloudflare Workers + 自定义域名）。
+团队 **AI 协同办公、开发赋能与工具使用** 经验的知识分享站点。成员通过 Pull Request 在 `import/` 目录投稿，维护者整理至 `content/library/` 后自动构建为静态网站，并由 Cloudflare Workers 发布。
 
 ## 功能特性
 
-- **MOOC 式浏览体验**：首页卡片展示最新文章，探索页支持按分类、作者、时间筛选
+- **MOOC 式浏览体验**：首页卡片展示最新文章，探索页支持按分类、时间筛选
 - **Markdown 投稿**：统一 frontmatter 规范，降低写作门槛
 - **自动同步**：`content/library/` → `docs/articles/` + 文章索引 JSON
 - **自动部署**：推送至 `main` 后由 Cloudflare Workers Builds 构建发布
@@ -79,9 +79,9 @@ import/
         └── images/        # 配图（可选）
 ```
 
-稿件正文暂不需要 frontmatter。不熟悉 Git 时，也可将 Word、飞书文档等直接发给 AI 研究小组。
+稿件正文暂不需要 frontmatter。不熟悉 Git 时，也可将 Word、飞书文档等直接发给站点维护者。
 
-详细规范见站点内 [投稿说明](https://ai-classroom.qubitlab.cc/guide/contributing) 与仓库 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+详细规范见仓库 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 ## 内容分类
 
@@ -94,7 +94,7 @@ import/
 
 ## 部署
 
-站点通过 **Cloudflare Workers Builds** 从 GitHub 仓库自动构建并部署，生产域名为 **https://ai-classroom.qubitlab.cc**。
+站点通过 **Cloudflare Workers Builds** 从 Git 仓库自动构建并部署。生产域名在 `wrangler.jsonc` 的 `routes` 中配置。
 
 ### 仓库内配置
 
@@ -110,7 +110,7 @@ import/
 ### 首次绑定 Cloudflare（一次性）
 
 1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages** → **Create**
-2. 选择 **Import from Git**，连接 `GGquanta/ai-classroom` 仓库
+2. 选择 **Import from Git**，连接本仓库
 3. 配置 **Workers Builds**：
    - **Production branch**：`main`
    - **Build command**：`npm run docs:build`
@@ -120,14 +120,14 @@ import/
 
 本地开发可复制 `.env.example` 为 `.env` 并填写密码。
 
-自定义域名 `ai-classroom.qubitlab.cc` 已在 `wrangler.jsonc` 中声明；首次部署后 Cloudflare 会自动创建 DNS 记录（需 `qubitlab.cc`  zone 在同一账号下）。
+自定义域名在 `wrangler.jsonc` 中声明；首次部署后 Cloudflare 会自动创建 DNS 记录（域名所在 Zone 需在同一账号下）。
 
 ### 从 GitHub Pages 迁移
 
 若此前使用 GitHub Pages：
 
 1. 在仓库 **Settings → Pages** 中关闭 GitHub Pages
-2. 将 `ai-classroom.qubitlab.cc` 的 DNS 从 GitHub Pages CNAME 改为 Cloudflare Worker 自定义域名（部署后由 Cloudflare 自动管理）
+2. 将自定义域名的 DNS 从 GitHub Pages CNAME 改为 Cloudflare Worker 自定义域名（部署后由 Cloudflare 自动管理）
 
 ### 本地手动部署
 
@@ -136,8 +136,6 @@ npm run deploy
 ```
 
 需先执行 `npx wrangler login` 完成 Cloudflare 认证。
-
-部署地址：https://ai-classroom.qubitlab.cc
 
 ## 相关文档
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
-import { IconUser, IconCalendar, IconChevronRight, IconCopy, IconDownload, IconStar, IconStarFilled, IconSparkles } from '@tabler/icons-vue'
-import { useArticles, formatDate, normalizeColor, getArticleCover, getAuthorAvatar } from '../composables/useArticles'
+import { IconCalendar, IconChevronRight, IconCopy, IconDownload, IconStar, IconStarFilled, IconSparkles } from '@tabler/icons-vue'
+import { useArticles, formatDate, normalizeColor, getArticleCover } from '../composables/useArticles'
 import { useArticleAccess } from '../composables/useArticleAccess'
 import { useFavorites } from '../composables/useFavorites'
 import {
@@ -27,10 +27,6 @@ const categoryColor = computed(() =>
 )
 
 const coverSrc = computed(() => (article.value ? getArticleCover(article.value) : ''))
-
-const authorAvatar = computed(() =>
-  article.value ? getAuthorAvatar(article.value.author) : null,
-)
 
 const favorited = computed(() => (article.value ? isFavorite(article.value.id) : false))
 
@@ -162,24 +158,10 @@ async function handleDownloadSkill() {
           <p class="article-hero-lead">{{ frontmatter.description ?? article.description }}</p>
 
           <div class="article-hero-meta">
-            <div class="meta-author-block">
-              <span class="meta-avatar" aria-hidden="true">
-                <img
-                  v-if="authorAvatar"
-                  :src="authorAvatar"
-                  :alt="article.author"
-                  class="meta-avatar-img"
-                />
-                <IconUser v-else :size="20" :stroke="1.75" />
-              </span>
-              <div>
-                <span class="meta-author-name">{{ article.author }}</span>
-                <time class="meta-date" :datetime="article.date">
-                  <IconCalendar :size="13" :stroke="1.75" class="meta-date-icon" aria-hidden="true" />
-                  {{ formatDate(article.date) }}
-                </time>
-              </div>
-            </div>
+            <time class="meta-date" :datetime="article.date">
+              <IconCalendar :size="13" :stroke="1.75" class="meta-date-icon" aria-hidden="true" />
+              {{ formatDate(article.date) }}
+            </time>
             <div v-if="article.tags?.length" class="hero-tags">
               <span v-for="tag in article.tags" :key="tag" class="tag">#{{ tag }}</span>
             </div>

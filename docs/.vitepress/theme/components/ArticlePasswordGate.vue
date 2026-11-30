@@ -67,11 +67,7 @@ async function submit() {
 
       <p v-if="error" class="article-password-error" role="alert">{{ error }}</p>
 
-      <p class="article-password-hint">
-        如需访问密码，请向网站管理员申请。详见
-        <a href="/guide/contributing">投稿指南</a>
-        中的联系方式。
-      </p>
+      <p class="article-password-hint">如需访问密码，请向网站管理员申请。</p>
     </div>
   </section>
 </template>

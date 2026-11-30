@@ -45,8 +45,8 @@ export function buildPrompt(article: Article, body: string): string {
 - 摘要：${article.description}
 
 ## 参考知识
-> 来源：AI 课堂（${SITE_ORIGIN}${article.link}）
-> 作者：${article.author} · ${date}
+> 来源：三峡融媒 · 技能仓库（${SITE_ORIGIN}${article.link}）
+> 发布日期：${date}
 
 ${body.trim()}`
 }
@@ -109,7 +109,6 @@ function buildSkillMarkdown(article: Article, body: string): string {
 name: ${name}
 description: ${yamlQuote(buildSkillDescription(article))}
 metadata:
-  author: ${yamlQuote(article.author)}
   source: ${SITE_ORIGIN}${article.link}
   version: "1.0.0"
 ---
@@ -130,14 +129,14 @@ ${skillBody.trim()}
 
 ## Source
 
-Originally published on AI 课堂 by ${article.author} (${formatDate(article.date)}).
+Originally published on 三峡融媒 · 技能仓库 (${formatDate(article.date)}).
 `
 }
 
 function buildSkillReadme(name: string): string {
   return `# ${name}
 
-Agent Skill exported from [AI 课堂](${SITE_ORIGIN}).
+Agent Skill exported from [三峡融媒 · 技能仓库](${SITE_ORIGIN}).
 
 ## Install
 

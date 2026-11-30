@@ -1,4 +1,5 @@
 ---
 layout: mooc-home
-title: 国光量子 · AI 课堂
+title: 三峡融媒 · 技能仓库
+titleTemplate: false
 ---

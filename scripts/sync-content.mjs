@@ -34,8 +34,6 @@ const PROTECTED_CONFIG = join(ROOT, 'docs', '.vitepress', 'data', 'protected-con
 const PUBLIC_ASSETS = join(ROOT, 'docs', 'public', 'assets')
 const ARTICLE_SOURCES = join(ROOT, 'docs', 'public', 'article-sources')
 const CONTENT_ASSETS = join(ROOT, 'content', 'assets')
-const AVATARS_ASSETS = join(CONTENT_ASSETS, 'avatars')
-const IMPORT_DIR = join(ROOT, 'import')
 
 const PROTECTED_PLACEHOLDER = `> 本文受密码保护。请在下方输入访问密码以阅读全文。
 
@@ -73,46 +71,6 @@ async function copyDirIfExists(srcDir, destDir) {
   }
 }
 
-/**
- * 从 import/<slug>/readme.md 读取作者显示名称
- * @param {string} slug
- */
-async function readAuthorNameFromImport(slug) {
-  try {
-    const readme = await readFile(join(IMPORT_DIR, slug, 'readme.md'), 'utf-8')
-    const match = readme.match(/作者名称[：:]\s*(.+)/)
-    return match ? match[1].trim() : slug
-  } catch {
-    return slug
-  }
-}
-
-/**
- * 从 content/assets/avatars/ 读取已处理头像，按 import/<slug>/readme.md 映射作者名
- * @returns {Promise<Record<string, string>>} 作者名 → 公开路径
- */
-async function collectAuthorAvatars() {
-  /** @type {Record<string, string>} */
-  const authorAvatars = {}
-
-  let files = []
-  try {
-    files = await readdir(AVATARS_ASSETS)
-  } catch {
-    return authorAvatars
-  }
-
-  for (const file of files) {
-    if (!/\.(jpe?g|png|webp)$/i.test(file)) continue
-
-    const slug = basename(file, extname(file))
-    const authorName = await readAuthorNameFromImport(slug)
-    authorAvatars[authorName] = `/assets/avatars/${file}`
-  }
-
-  return authorAvatars
-}
-
 async function main() {
   const categoriesRaw = await readFile(CATEGORIES_FILE, 'utf-8')
   const { categories } = parseCategoriesYaml(categoriesRaw)
@@ -125,8 +83,6 @@ async function main() {
   await rm(ARTICLE_SOURCES, { recursive: true, force: true })
   await mkdir(ARTICLE_SOURCES, { recursive: true })
   await copyDirIfExists(join(CONTENT_ASSETS, '_defaults'), join(PUBLIC_ASSETS, 'defaults'))
-  const authorAvatars = await collectAuthorAvatars()
-  await copyDirIfExists(AVATARS_ASSETS, join(PUBLIC_ASSETS, 'avatars'))
   await mkdir(dirname(ARTICLES_DATA), { recursive: true })
 
   /** @type {{ text: string, items: { text: string, link: string }[] }[]} */
@@ -168,8 +124,8 @@ async function main() {
 
       const title = String(meta.title ?? extractTitleFromBody(body))
       const description = String(meta.description ?? extractDescription(body))
-      const author = String(meta.author ?? '团队')
       const date = String(meta.date ?? '1970-01-01')
+      const { author: _author, ...publicMeta } = meta
       const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [String(meta.tags)] : []
       const cover = meta.cover ? String(meta.cover) : null
       const coverTone = meta.coverTone ? String(meta.coverTone) : null
@@ -191,10 +147,9 @@ async function main() {
 
         const output = serializeFrontmatter(
           {
-            ...meta,
+            ...publicMeta,
             title,
             description,
-            author,
             date,
             tags,
             protected: true,
@@ -208,10 +163,9 @@ async function main() {
       } else {
         const output = serializeFrontmatter(
           {
-            ...meta,
+            ...publicMeta,
             title,
             description,
-            author,
             date,
             tags,
             ...(isFeatured ? { featured: true } : {}),
@@ -235,7 +189,6 @@ async function main() {
         slug,
         title,
         description,
-        author,
         date,
         tags,
         category: category.id,
@@ -259,11 +212,9 @@ async function main() {
 
   articles.sort((a, b) => String(b.date).localeCompare(String(a.date)))
 
-  const authors = [...new Set(articles.map((a) => a.author))].sort()
-
   await writeFile(
     ARTICLES_DATA,
-    JSON.stringify({ categories, articles, authors, authorAvatars }, null, 2) + '\n',
+    JSON.stringify({ categories, articles }, null, 2) + '\n',
     'utf-8',
   )
   await writeFile(PROTECTED_CONTENT, JSON.stringify(protectedContent, null, 2) + '\n', 'utf-8')
@@ -283,14 +234,14 @@ async function main() {
   const explorePage = [
     '---',
     'title: 探索课程',
-    'description: 按分类、时间与作者浏览全部文章',
+    'description: 按分类与时间浏览全部文章',
     'layout: articles-explore',
     '---',
     '',
   ].join('\n')
   await writeFile(join(ROOT, 'docs', 'explore.md'), explorePage, 'utf-8')
 
-  console.log(`\n同步完成 → ${articles.length} 篇文章，${authors.length} 位作者`)
+  console.log(`\n同步完成 → ${articles.length} 篇文章`)
 }
 
 main().catch((err) => {

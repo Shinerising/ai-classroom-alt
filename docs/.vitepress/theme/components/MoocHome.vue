@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { IconChevronRight, IconMessageCircle, IconPencil } from '@tabler/icons-vue'
+import { IconChevronRight } from '@tabler/icons-vue'
 
-const FEEDBACK_FORM_URL =
-  'https://docs.qq.com/form/page/DTHBuakhMQktId1Zv?layoutKey=formmix&templateId=wr44u6anof8m3k1tmw4bnfb3uw&create_type=2&no_promotion=1&is_blank_or_template=template'
 import MoocHeader from './MoocHeader.vue'
 import MoocFooter from './MoocFooter.vue'
 import ArticleGrid from './ArticleGrid.vue'
@@ -34,8 +32,8 @@ onMounted(() => {
         class="hero-bg"
         src="/hero/home-hero-bg.jpg"
         alt=""
-        width="1920"
-        height="1280"
+        width="2400"
+        height="1595"
         fetchpriority="high"
         decoding="async"
         aria-hidden="true"
@@ -49,12 +47,11 @@ onMounted(() => {
         </p>
         <div class="hero-actions">
           <a href="/explore" class="btn btn-primary">浏览全部内容</a>
-          <a href="/guide/contributing" class="btn btn-secondary">参与投稿</a>
         </div>
       </div>
       <p class="hero-photo-credit">
         Photo by
-        <a href="https://unsplash.com/photos/dFohf_GUZJ0" target="_blank" rel="noopener">Y Kang</a>
+        <a href="https://unsplash.com/photos/7aakZdIl4vg" target="_blank" rel="noopener">Maranda Vandergriff</a>
         on
         <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>
       </p>
@@ -88,7 +85,7 @@ onMounted(() => {
             <IconChevronRight :size="16" :stroke="2" aria-hidden="true" />
           </a>
         </div>
-        <ArticleGrid :articles="featuredArticles" empty-text="暂无文章，欢迎投稿" />
+        <ArticleGrid :articles="featuredArticles" empty-text="暂无文章" />
       </div>
     </section>
 
@@ -115,48 +112,6 @@ onMounted(() => {
             </div>
             <IconChevronRight class="topic-arrow" :size="20" :stroke="1.75" aria-hidden="true" />
           </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-community">
-      <div class="section-inner fade-in">
-        <div class="community-banner">
-          <div class="community-banner-glow" aria-hidden="true" />
-          <div class="community-copy">
-            <p class="community-eyebrow">一起共建</p>
-            <h2>分享经验，让课堂更贴近你的需求</h2>
-            <p>
-              无论是想投稿一篇实践复盘、反馈某篇文章的质量，还是告诉我们还缺哪类主题——都欢迎通过问卷与我们交流，你的声音会直接参与内容规划。
-            </p>
-          </div>
-          <div class="community-actions">
-            <a
-              :href="FEEDBACK_FORM_URL"
-              class="community-card community-card-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="community-card-icon" aria-hidden="true">
-                <IconMessageCircle :size="24" :stroke="1.75" />
-              </span>
-              <span class="community-card-body">
-                <strong>意见反馈</strong>
-                <span>填写问卷，向我们提供宝贵意见</span>
-              </span>
-              <IconChevronRight class="community-card-arrow" :size="20" :stroke="1.75" aria-hidden="true" />
-            </a>
-            <a href="/guide/contributing" class="community-card">
-              <span class="community-card-icon" aria-hidden="true">
-                <IconPencil :size="24" :stroke="1.75" />
-              </span>
-              <span class="community-card-body">
-                <strong>参与投稿</strong>
-                <span>查看投稿规范，分享你的 AI 协同实践经验</span>
-              </span>
-              <IconChevronRight class="community-card-arrow" :size="20" :stroke="1.75" aria-hidden="true" />
-            </a>
-          </div>
         </div>
       </div>
     </section>

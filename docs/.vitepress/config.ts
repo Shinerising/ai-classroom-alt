@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 import { configureSiteMarkdown } from './markdown/configure.mjs'
 
 export default defineConfig({
-  title: '国光量子 · AI 课堂',
+  title: '三峡融媒 · 技能仓库',
   description: '团队 AI 协同办公、开发与工具使用经验知识库',
   lang: 'zh-CN',
   base: '/',
@@ -26,37 +26,15 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: '/logo.png',
-    sidebar: {
-      '/guide/': [
-        {
-          text: '指南',
-          items: [{ text: '如何投稿', link: '/guide/contributing' }],
-        },
-      ],
-    },
-
-    socialLinks: [
-      { icon: 'github', link: 'https://github.com/GGquanta/ai-classroom' },
-    ],
+    logo: '/favicon-32x32.png',
 
     search: {
       provider: 'local',
     },
 
-    editLink: {
-      pattern: 'https://github.com/GGquanta/ai-classroom/edit/main/docs/:path',
-      text: '在 GitHub 上编辑此页',
-    },
-
-    feedbackLink: {
-      url: 'https://docs.qq.com/form/page/DTHBuakhMQktId1Zv?layoutKey=formmix&templateId=wr44u6anof8m3k1tmw4bnfb3uw&create_type=2&no_promotion=1&is_blank_or_template=template',
-      text: '向 AI 课堂进行反馈和投稿',
-    },
-
     footer: {
-      message: '国光量子 · AI 课堂 · MIT License',
-      copyright: 'Copyright © 国光量子 · AI 课堂贡献者',
+      message: '三峡融媒 · 技能仓库',
+      copyright: 'Copyright © 三峡融媒 · 技能仓库',
     },
 
     docFooter: {

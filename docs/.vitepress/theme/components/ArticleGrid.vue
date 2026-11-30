@@ -6,8 +6,8 @@ import type { Article } from '../composables/useArticles'
 const {
   articles,
   emptyText,
-  emptyLinkHref = '/guide/contributing',
-  emptyLinkLabel = '参与投稿 →',
+  emptyLinkHref,
+  emptyLinkLabel = '浏览全部内容 →',
   compact,
 } = defineProps<{
   articles: Article[]
@@ -30,6 +30,6 @@ const {
   <div v-else class="empty-state">
     <IconBooks class="empty-icon" :size="48" :stroke="1.25" aria-hidden="true" />
     <p>{{ emptyText ?? '暂无匹配的文章' }}</p>
-    <a :href="emptyLinkHref" class="empty-link">{{ emptyLinkLabel }}</a>
+    <a v-if="emptyLinkHref" :href="emptyLinkHref" class="empty-link">{{ emptyLinkLabel }}</a>
   </div>
 </template>

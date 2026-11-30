@@ -48,7 +48,7 @@ describe('article-share-title', () => {
   describe('fitTitleTwoLines', () => {
     it('短标题使用较大字号且单行展示', () => {
       const ctx = createMockCtx()
-      const fitted = fitTitleTwoLines(ctx, 'AI 课堂投稿指南', titleRegion)
+      const fitted = fitTitleTwoLines(ctx, '技能仓库投稿指南', titleRegion)
       assert.equal(fitted.lines.length, 1)
       assert.ok(fitted.fontSize >= 20)
     })

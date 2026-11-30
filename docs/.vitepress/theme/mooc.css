@@ -55,18 +55,36 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 7px;
+  min-width: 0;
+  max-width: calc(100% - 108px);
   text-decoration: none;
-  color: var(--mooc-text);
-  font-weight: 700;
-  font-size: var(--mooc-text-lg);
-  flex-shrink: 0;
-  letter-spacing: -0.01em;
+  color: #231815;
 }
 
-.brand-icon {
-  width: 34px;
-  height: 34px;
+.brand-title {
+  display: block;
+  height: 26px;
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.brand-suffix {
+  flex: none;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.brand-suffix::before {
+  content: "·";
+  margin-right: 0.35em;
+  font-weight: 600;
 }
 
 .header-nav {
@@ -573,15 +591,6 @@
   color: var(--mooc-muted);
 }
 
-.spotlight-author {
-  font-weight: 600;
-  color: var(--mooc-text);
-}
-
-.spotlight-dot {
-  opacity: 0.55;
-}
-
 .section-topics {
   background: var(--mooc-bg);
   border-top: 1px solid var(--mooc-border);
@@ -1045,11 +1054,6 @@
   margin-top: var(--mooc-space-1);
 }
 
-.meta-author {
-  font-weight: 600;
-  color: var(--mooc-text);
-}
-
 /* ── Filters ── */
 .filters-compact {
   background: var(--mooc-surface);
@@ -1477,40 +1481,6 @@
   border-top: 1px solid var(--mooc-border);
 }
 
-.meta-author-block {
-  display: flex;
-  align-items: center;
-  gap: var(--mooc-space-4);
-}
-
-.meta-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--mooc-radius-full);
-  background: var(--mooc-primary-soft);
-  color: var(--mooc-primary);
-  border: 1px solid color-mix(in srgb, var(--mooc-primary) 20%, var(--mooc-border));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.meta-avatar-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.meta-author-name {
-  display: block;
-  font-weight: 600;
-  font-size: var(--mooc-text-sm);
-  color: var(--mooc-text);
-  line-height: 1.4;
-}
-
 .meta-date {
   display: inline-flex;
   align-items: center;
@@ -1821,7 +1791,7 @@
   max-width: var(--mooc-max-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr;
   gap: var(--mooc-space-10);
 }
 
@@ -1886,38 +1856,6 @@
 
 .footer-copyright {
   color: rgba(255, 255, 255, 0.45);
-}
-
-.footer-credits {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--mooc-space-2);
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.footer-credits-dot {
-  opacity: 0.6;
-}
-
-.footer-credits-team {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: rgba(255, 255, 255, 0.65);
-  text-decoration: none;
-  transition: color var(--mooc-duration) var(--mooc-ease);
-}
-
-.footer-credits-team:hover {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.footer-credits-logo {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  object-fit: contain;
-  flex-shrink: 0;
 }
 
 @media (min-width: 640px) {
@@ -2002,6 +1940,18 @@
     height: 40px;
     padding: 0;
     justify-content: center;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-title {
+    height: 22px;
+  }
+
+  .brand-suffix {
+    font-size: 16px;
   }
 
   .hero-editorial {
@@ -2138,8 +2088,7 @@
     inset -1px 0 0 rgba(255, 255, 255, 0.16);
 }
 
-.spotlight-card.is-dark-cover .spotlight-title,
-.spotlight-card.is-dark-cover .spotlight-author {
+.spotlight-card.is-dark-cover .spotlight-title {
   color: rgba(248, 250, 252, 0.96);
 }
 
