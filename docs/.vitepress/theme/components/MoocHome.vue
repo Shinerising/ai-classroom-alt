@@ -8,7 +8,7 @@ import ArticleGrid from './ArticleGrid.vue'
 import CategoryIcon from './CategoryIcon.vue'
 import LatestSpotlight from './LatestSpotlight.vue'
 import SectionHead from './SectionHead.vue'
-import { useArticles, formatDateShort, normalizeColor } from '../composables/useArticles'
+import { useArticles, formatDateShort, formatWordCount, formatWordStat, normalizeColor } from '../composables/useArticles'
 import type { Article } from '../composables/useArticles'
 import { useCountUp } from '../composables/useReveal'
 
@@ -57,9 +57,15 @@ const topics = computed(() =>
 
 const tagCount = computed(() => new Set(articles.value.flatMap((a) => a.tags ?? [])).size)
 
+const totalWords = computed(() =>
+  articles.value.reduce((sum, article) => sum + (article.wordCount ?? 0), 0),
+)
 const statArticles = useCountUp(() => articles.value.length)
 const statCategories = useCountUp(() => categories.value.length, 900)
 const statTags = useCountUp(() => tagCount.value, 1600)
+const statWords = useCountUp(() => totalWords.value, 1800)
+const wordStat = computed(() => formatWordStat(statWords.value, totalWords.value))
+const wordCountLabel = computed(() => `${formatWordCount(totalWords.value)} 字`)
 
 </script>
 
@@ -116,6 +122,12 @@ const statTags = useCountUp(() => tagCount.value, 1600)
           <div class="stat">
             <dt>知识标签</dt>
             <dd><b>{{ statTags }}</b><span>个</span></dd>
+          </div>
+          <div class="stat">
+            <dt>文章总字数</dt>
+            <dd :aria-label="wordCountLabel" :title="wordCountLabel">
+              <b>{{ wordStat.text }}</b><span>{{ wordStat.unit }}</span>
+            </dd>
           </div>
         </dl>
       </div>

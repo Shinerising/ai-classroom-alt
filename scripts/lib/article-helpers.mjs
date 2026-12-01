@@ -53,6 +53,58 @@ export function estimateReadingMinutes(body) {
   return Math.max(1, Math.round(cjk / 420 + words / 220))
 }
 
+/**
+ * 去掉不计入正文的片段：围栏代码、行内代码、图片、链接地址与 HTML 标签。
+ * 链接只保留可见文字。
+ * @param {string} body
+ */
+function proseForWordCount(body) {
+  return String(body ?? '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`\n]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, ' $1 ')
+    .replace(/https?:\/\/\S+/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+}
+
+/**
+ * 文章正文字数。汉字按字计，英文与数字按词计；标点、代码、图片和链接地址不计入。
+ * @param {string} body
+ */
+export function countArticleWords(body) {
+  const text = proseForWordCount(body)
+  const cjk = (text.match(/[\u3400-\u9fff]/g) ?? []).length
+  const words = (text.replace(/[\u3400-\u9fff]/g, ' ').match(/[A-Za-z0-9]+/g) ?? []).length
+  return cjk + words
+}
+
+/**
+ * 带千分位的字数，用于精确读数。
+ * @param {number} value
+ */
+export function formatWordCount(value) {
+  const count = Number.isFinite(value) ? Math.max(0, Math.round(value)) : 0
+  return count.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+}
+
+/**
+ * 首页总字数的展示。一百万以内显示精确数字；达到一百万改为「万」，保留一位小数。
+ * 单位由最终总数决定，动画过程中的当前值沿用同一单位。
+ * @param {number} value
+ * @param {number} [total]
+ * @returns {{ text: string, unit: string }}
+ */
+export function formatWordStat(value, total = value) {
+  const end = Number.isFinite(total) ? Math.max(0, total) : 0
+  const current = Number.isFinite(value) ? Math.max(0, value) : 0
+  if (end >= 1_000_000) {
+    const wan = Math.round((current / 10000) * 10) / 10
+    return { text: wan.toFixed(1), unit: '万字' }
+  }
+  return { text: formatWordCount(current), unit: '字' }
+}
+
 /** @param {string} value */
 function hashString(value) {
   let hash = 0

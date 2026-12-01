@@ -12,7 +12,7 @@ import {
   initProtectedMarkdownRenderer,
   renderMarkdownToHtml,
 } from './lib/article-crypto.mjs'
-import { estimateReadingMinutes } from './lib/article-helpers.mjs'
+import { countArticleWords, estimateReadingMinutes, formatWordCount } from './lib/article-helpers.mjs'
 import {
   isProtectedFlag,
   stripQuotes,
@@ -199,6 +199,7 @@ async function main() {
         cover,
         ...(coverTone ? { coverTone } : {}),
         readingMinutes: estimateReadingMinutes(rewrittenBody),
+        wordCount: countArticleWords(rewrittenBody),
         ...(isProtected ? { protected: true } : {}),
         ...(isFeatured ? { featured: true } : {}),
       })
@@ -243,7 +244,8 @@ async function main() {
   ].join('\n')
   await writeFile(join(ROOT, 'docs', 'explore.md'), explorePage, 'utf-8')
 
-  console.log(`\n同步完成 → ${articles.length} 篇文章`)
+  const totalWords = articles.reduce((sum, article) => sum + article.wordCount, 0)
+  console.log(`\n同步完成 → ${articles.length} 篇文章，共 ${formatWordCount(totalWords)} 字`)
 }
 
 main().catch((err) => {

@@ -11,6 +11,9 @@ import {
   extractImagePaths,
   rewriteImagePathsForSkill,
   yamlQuote,
+  countArticleWords,
+  formatWordCount,
+  formatWordStat,
 } from '../scripts/lib/article-helpers.mjs'
 
 describe('article-helpers', () => {
@@ -83,6 +86,44 @@ describe('article-helpers', () => {
         rewriteImagePathsForSkill(body, 'demo'),
         '![截图](assets/screen.png)',
       )
+    })
+  })
+
+  describe('countArticleWords', () => {
+    it('中文按字、英文按词，并忽略代码、图片和链接地址', () => {
+      const body = [
+        '# 标题',
+        '你好 world',
+        '```js',
+        'const hidden = 1',
+        '```',
+        '使用 `npm install` 安装',
+        '见 [文档](https://example.com/very/long/path)',
+        '![图](/assets/demo/a.png)',
+      ].join('\n')
+      assert.equal(countArticleWords(body), 12)
+    })
+
+    it('空正文计为 0', () => {
+      assert.equal(countArticleWords(''), 0)
+      assert.equal(countArticleWords(undefined), 0)
+    })
+  })
+
+  describe('formatWordStat', () => {
+    it('不足一百万显示原数', () => {
+      assert.equal(formatWordCount(8600), '8,600')
+      assert.deepEqual(formatWordStat(8600), { text: '8,600', unit: '字' })
+    })
+
+    it('一百万以内保持精确数字', () => {
+      assert.deepEqual(formatWordStat(80187), { text: '80,187', unit: '字' })
+    })
+
+    it('达到一百万改为万字，动画中的当前值沿用同一单位', () => {
+      assert.deepEqual(formatWordStat(1864320), { text: '186.4', unit: '万字' })
+      assert.deepEqual(formatWordStat(0, 1864320), { text: '0.0', unit: '万字' })
+      assert.deepEqual(formatWordStat(1000000), { text: '100.0', unit: '万字' })
     })
   })
 

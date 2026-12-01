@@ -8,6 +8,8 @@ import {
   isDefaultCover,
   categoryGradient,
   formatDateShort,
+  formatWordCount,
+  formatWordStat,
 } from '../../../../scripts/lib/article-helpers.mjs'
 
 export {
@@ -15,6 +17,8 @@ export {
   normalizeColor,
   formatDate,
   formatDateShort,
+  formatWordCount,
+  formatWordStat,
   getArticleCover,
   isDefaultCover,
   categoryGradient,
@@ -36,6 +40,7 @@ export interface Article {
   protected?: boolean
   featured?: boolean
   readingMinutes?: number
+  wordCount?: number
 }
 
 export interface Category {
