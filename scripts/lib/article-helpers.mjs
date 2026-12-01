@@ -89,8 +89,8 @@ export function formatWordCount(value) {
 }
 
 /**
- * 首页总字数的展示。一百万以内显示精确数字；达到一百万改为「万」，保留一位小数。
- * 单位由最终总数决定，动画过程中的当前值沿用同一单位。
+ * 首页总字数的展示。一万及以上按「万」取整，数字用大号，「万字」用与「篇」「类」相同的小号。
+ * 不足一万显示精确数字。单位由最终总数决定，动画过程中的当前值沿用同一单位。
  * @param {number} value
  * @param {number} [total]
  * @returns {{ text: string, unit: string }}
@@ -98,9 +98,9 @@ export function formatWordCount(value) {
 export function formatWordStat(value, total = value) {
   const end = Number.isFinite(total) ? Math.max(0, total) : 0
   const current = Number.isFinite(value) ? Math.max(0, value) : 0
-  if (end >= 1_000_000) {
-    const wan = Math.round((current / 10000) * 10) / 10
-    return { text: wan.toFixed(1), unit: '万字' }
+  if (end >= 10_000) {
+    const wan = Math.round(current / 10_000)
+    return { text: String(wan), unit: '万字' }
   }
   return { text: formatWordCount(current), unit: '字' }
 }

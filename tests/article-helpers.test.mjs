@@ -111,19 +111,19 @@ describe('article-helpers', () => {
   })
 
   describe('formatWordStat', () => {
-    it('不足一百万显示原数', () => {
+    it('不足一万显示原数', () => {
       assert.equal(formatWordCount(8600), '8,600')
       assert.deepEqual(formatWordStat(8600), { text: '8,600', unit: '字' })
     })
 
-    it('一百万以内保持精确数字', () => {
-      assert.deepEqual(formatWordStat(80187), { text: '80,187', unit: '字' })
+    it('一万及以上显示为万字，80187 显示为 8 万字', () => {
+      assert.deepEqual(formatWordStat(80187), { text: '8', unit: '万字' })
+      assert.deepEqual(formatWordStat(186432), { text: '19', unit: '万字' })
     })
 
-    it('达到一百万改为万字，动画中的当前值沿用同一单位', () => {
-      assert.deepEqual(formatWordStat(1864320), { text: '186.4', unit: '万字' })
-      assert.deepEqual(formatWordStat(0, 1864320), { text: '0.0', unit: '万字' })
-      assert.deepEqual(formatWordStat(1000000), { text: '100.0', unit: '万字' })
+    it('动画中的当前值沿用同一单位', () => {
+      assert.deepEqual(formatWordStat(0, 80187), { text: '0', unit: '万字' })
+      assert.deepEqual(formatWordStat(45000, 80187), { text: '5', unit: '万字' })
     })
   })
 
